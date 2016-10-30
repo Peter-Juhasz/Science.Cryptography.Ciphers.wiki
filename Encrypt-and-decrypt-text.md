@@ -1,6 +1,6 @@
-# Use an un-keyed cipher
+# Un-keyed ciphers
 
-The definition of un-keyed ciphers are quite simple:
+The definition of un-keyed ciphers is quite simple:
 ```C#
 public interface ICipher
 {
@@ -23,7 +23,7 @@ string ciphertext = "Svool dliow!";
 string plaintext = cipher.Decrypt(ciphertext);
 ```
 
-# Use a keyed cipher
+# Keyed cipher
 The definition of a keyed cipher:
 ```C#
 public interface IKeyedCipher<TKey>

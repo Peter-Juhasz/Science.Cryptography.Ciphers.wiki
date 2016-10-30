@@ -31,6 +31,7 @@ Recognizing ciphertexts are decoupled from cipher implementation. This way the a
 Implementing a recognizer:
 
 ```C#
+[Export(MyCipher.Id, typeof(ICipherRecognizer))]
 public class MyCipherRecognizer : ICipherRecognizer
 {
     public RecognitionResult Recognize(string ciphertext)

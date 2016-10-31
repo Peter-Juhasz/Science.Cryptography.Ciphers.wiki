@@ -12,9 +12,11 @@ The following rankers are built-in:
 
 | Ranker | Description |
 | ------ | ----------- |
+| Charset | Checks whether the decrypted characters are in a specified charset. |
 | Entropy | Computes entropy. Intelligent text has a higher entropy than random character sequences. |
-| Regex | Matches the plaintext against a regular expression. If it matches, returns 1.0, if not 0. |
+| Regular expression | Matches the plaintext against a regular expression. If it matches, returns 1.0, if not 0. |
 | Relative frequencies of first letters of words | Compares relative letter frequencies to language reference data. |
 | Relative frequencies of letters | Compares relative letter frequencies to language reference data. |
 | NGram | Compares relative frequencies of N-grams to language reference data. |
 | Substring | Some part of the plaintext is known. Tries to find a substring. |
+| Wordlist | How much part of the decrypted text can be covered by words from a list. |

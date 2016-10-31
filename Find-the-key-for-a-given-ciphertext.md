@@ -46,3 +46,19 @@ private static void OnBetterResultFound(KeyFinderResult immediateResult)
     Console.WriteLine($"{immediateResult.Rank}: {immediateResult.SpeculativePlaintext}");
 }
 ```
+
+# An example
+The following ciphertext is known to be encrypted using Affine Cipher and written in English:
+```C#
+string ciphertext = "Omf dfjsfo xd TfrQxaufs.";
+```
+Setup required parameters for `KeyFinder`
+```C#
+IKeyedCipher<AffineKey> cipher = new AffineCipher(Charsets.English);
+IKeySpace<int> keySpace = new AffineKeySpace(Charsets.English);
+ISpeculativePlaintextRanker ranker = new SubstringSpeculativePlaintextRanker("secret is");
+```
+Start the analysis:
+```C#
+KeyFinder.Find(ciphertext, cipher, keySpace, ranker, r => Console.WriteLine(r)); // "The secret is KeyFinder."
+```

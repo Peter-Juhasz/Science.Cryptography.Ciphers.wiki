@@ -52,13 +52,13 @@ The following ciphertext is known to be encrypted using Affine Cipher and writte
 ```C#
 string ciphertext = "Omf dfjsfo xd TfrQxaufs.";
 ```
-Setup required parameters for `KeyFinder`
+Setup required parameters for `KeyFinder` and start analysis:
 ```C#
-IKeyedCipher<AffineKey> cipher = new AffineCipher(Charsets.English);
-IKeySpace<int> keySpace = new AffineKeySpace(Charsets.English);
-ISpeculativePlaintextRanker ranker = new SubstringSpeculativePlaintextRanker("secret is");
-```
-Start the analysis:
-```C#
-KeyFinder.Find(ciphertext, cipher, keySpace, ranker, r => Console.WriteLine(r)); // "The secret is KeyFinder."
+KeyFinder.Find(
+    ciphertext,
+    new AffineCipher(Charsets.English),
+    new AffineKeySpace(Charsets.English),
+    new SubstringSpeculativePlaintextRanker("secret is"),
+    r => Console.WriteLine(r.SpeculativePlaintext) // "The secret is KeyFinder."
+);
 ```

@@ -1,0 +1,48 @@
+If the cipher method is a known keyed cipher, the `KeyFinder` service can help find the key.
+```C#
+public class KeyFinder
+{
+    public static void Find<T>(
+        string ciphertext,
+        IKeyedCipher<T> cipher,
+        IKeySpaceSource<T> keySpace,
+        ISpeculativePlaintextRanker meaningfulnessClassifier,
+        Action<KeyFinderResult> onBetterResultFound,
+        CancellationToken cancellationToken = default(CancellationToken)
+    ) { ... }
+}
+```
+
+# Key space
+The general key finder works by trying out all keys in a key space and ranks each output.
+
+An example for a key space:
+```C#
+[Export("Shift", typeof(IKeySpaceSource<int>))]
+public sealed class ShiftKeySpaceSource : IKeySpaceSource<int>
+{
+    public ShiftKeySpaceSource(string charset = Charsets.English)
+    {
+        if (charset == null)
+            throw new ArgumentNullException(nameof(charset));
+
+        this.Charset = charset;
+    }
+
+    public string Charset { get; private set; }
+
+    public IEnumerable<int> GetKeys()
+    {
+        return Enumerable.Range(1, this.Charset.Length - 1);
+    }
+}
+```
+
+# Reporting immediate results
+The `KeyFinder` reports immediate results when it find a better output. You can handle these changes like this:
+```C#
+private static void OnBetterResultFound(KeyFinderResult immediateResult)
+{
+    Console.WriteLine($"{immediateResult.Rank}: {immediateResult.SpeculativePlaintext}");
+}
+```

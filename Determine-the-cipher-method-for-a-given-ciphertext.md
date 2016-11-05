@@ -1,10 +1,10 @@
 Most of the time the cipher method is unknown. The `Recognizer` service can help recognize an (un-keyed) cipher method:
 ```C#
 string ciphertext = "BAABAAABAAAAABABAAABAABAABAABB";
-string cipherId = Recognizer.Recognize(ciphertext).First().CipherId; // "Bacon"
+string cipherId = Recognizer.Recognize(ciphertext).CipherId; // "Bacon"
 ```
 
-The Recognizer may return multiple matches ordered by the probabilities:
+The Recognizer can also report immediate results through a callback:
 
 | CipherId | Probability |
 | -------- | ----------: |

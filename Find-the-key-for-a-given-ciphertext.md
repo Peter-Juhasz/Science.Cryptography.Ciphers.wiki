@@ -1,13 +1,16 @@
-If the cipher method is a known keyed cipher, the `KeyFinder` service can help find the key.
+If the cipher method is a known keyed cipher, the `KeyFinder` service can help find the key. There are two modes:
+ - Find the best and report only the better intermediate results incrementally
+ - Find all results above a given threshold
+
 ```C#
 public class KeyFinder
 {
-    public static void Find<T>(
+    public static KeyFinderResult<TKey> FindBest<TKey>(
         string ciphertext,
-        IKeyedCipher<T> cipher,
-        IKeySpaceSource<T> keySpace,
-        ISpeculativePlaintextRanker meaningfulnessClassifier,
-        Action<KeyFinderResult> onBetterResultFound,
+        IKeyedCipher<TKey> cipher,
+        IKeySpaceSource<TKey> keySpace,
+        ISpeculativePlaintextRanker speculativePlaintextRanker,
+        Action<KeyFinderResult<TKey>> onBetterResultFound = null,
         CancellationToken cancellationToken = default(CancellationToken)
     ) { ... }
 }
@@ -41,9 +44,9 @@ public sealed class ShiftKeySpaceSource : IKeySpaceSource<int>
 # Reporting immediate results
 The `KeyFinder` reports immediate results when it find a better output. You can handle these changes like this:
 ```C#
-private static void OnBetterResultFound(KeyFinderResult immediateResult)
+private static void OnBetterResultFound(KeyFinderResult<TKey> immediateResult)
 {
-    Console.WriteLine($"{immediateResult.Rank}: {immediateResult.SpeculativePlaintext}");
+    Console.WriteLine($"Key: {immediateResult.Key} ({immediateResult.Rank}): {immediateResult.SpeculativePlaintext}");
 }
 ```
 
@@ -54,7 +57,7 @@ string ciphertext = "Omf dfjsfo xd TfrQxaufs.";
 ```
 Setup required parameters for `KeyFinder` and start analysis:
 ```C#
-KeyFinder.Find(
+KeyFinderResult<AffineKey> result = KeyFinder.FindBest(
     ciphertext,
     new AffineCipher(Charsets.English),
     new AffineKeySpace(Charsets.English),

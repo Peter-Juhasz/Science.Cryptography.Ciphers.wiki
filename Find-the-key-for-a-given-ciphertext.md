@@ -41,15 +41,6 @@ public sealed class ShiftKeySpaceSource : IKeySpaceSource<int>
 }
 ```
 
-# Reporting immediate results
-The `KeyFinder` reports immediate results when it find a better output. You can handle these changes like this:
-```C#
-private static void OnBetterResultFound(KeyFinderResult<TKey> immediateResult)
-{
-    Console.WriteLine($"Key: {immediateResult.Key} ({immediateResult.Rank}): {immediateResult.SpeculativePlaintext}");
-}
-```
-
 # An example
 The following ciphertext is known to be encrypted using Affine Cipher and written in English:
 ```C#
@@ -61,7 +52,17 @@ KeyFinderResult<AffineKey> result = KeyFinder.FindBest(
     ciphertext,
     new AffineCipher(Charsets.English),
     new AffineKeySpace(Charsets.English),
-    new SubstringSpeculativePlaintextRanker("secret is"),
-    r => Console.WriteLine(r.SpeculativePlaintext) // "The secret is KeyFinder."
+    new SubstringSpeculativePlaintextRanker("secret is")
 );
+string plaintext = result.SpeculativePlaintext; // "The secret is KeyFinder."
 ```
+
+# Reporting immediate results
+The `KeyFinder` reports immediate results when it find a better output. You can handle these changes like this:
+```C#
+private static void OnBetterResultFound(KeyFinderResult<TKey> immediateResult)
+{
+    Console.WriteLine($"Key: {immediateResult.Key} ({immediateResult.Rank}): {immediateResult.SpeculativePlaintext}");
+}
+```
+
